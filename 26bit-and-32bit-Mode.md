@@ -1,0 +1,121 @@
+### 26bit and 32bit ARM modes
+
+None of the Acorn ARM systems could take Gigabytes of memory.
+
+The original systems shipped with 512K to 4MB back when 4MB was very expensive.
+Applications written for RISC OS are seldom very large.
+
+Over time the support for physical memory grew.
+I recall the RISC PC maxed out at 256MB of memory and 2MB VRAM.
+Even so it still made sense that these systems used a 26 bit addressing mode.
+Applications could cheerfully run in the (at the time huge) available address space.
+If there were many cooperating applications; they all benefited from the larger physical memory.
+
+In 26Bit mode; the hardware in the processor used parts of the program counter (and hence link register) for status registers and flags. This was efficient; but means that these registers are not just addresses.
+
+In the FORTH kernel; the flow of control often refers to the position of the program counter; by examining the link register.  As it uses this address from the link register it must mask out the 26bit flags.
+
+
+DOCOL for 26bit.
+
+```FORTH
+labcreate docol
+  stmfd rp !, { ip }
+  bic ip, link, # &fc000003
+next c;
+```
+Every regular FORTH word starts with DOCOL.
+DOCOL saves the IP onto the return stack; and sets IP to the start of the current word.
+This is a part of the subroutine call mechanism, being run by the callee.
+
+IP is the (interpreter pointer) - essentially IP is the program counter of the FORTH virtual machine.
+IP is stored on the FORTH return stack (RP is return stack pointer.)
+
+For 26bit code
+The bic instruction clears the reserved bits in link (the hardware return address) and loads the cleaned address into IP.
+
+In 32 bit mode; there are no reserved bits; the mask would be masking out valid address space.
+
+The reason the 26bit kernel still works in 32bit mode; is that the FORTH dictionary is located in application memory which starts at 32K the size of the application areas is typically set to 640K or less.
+It is improbable verging on impossible that our IP would be high in memory.
+
+None the less 32bit Apps might be harmed and are not helped in any way by the 26bit code.
+Also you could assume that the bit clear function is more complicated than the plain move.
+And the plain mov should be as fast or faster.
+
+The docol for 32bit just has a move instruction.
+
+```FORTH
+
+labcreate docol
+  stmfd rp !, { ip }
+  mov ip, link
+next c;
+
+```
+I would have assumed this should be faster but it is not obvious in benchmarks.
+
+Best practice for RISC OS
+
+The best practice for RISCOS (ROOL forum advice) is to write code that behaves correctly on both 26bit and 32bit systems.
+
+To do that you need to test for the mode.
+
+Here is a FORTH utility word; that tests the mode the processor is in.
+
+```FORTH
+\ util2
+
+\ is the ARM in 32 bit mode.
+\ true if running in 32 bit mode false otherwise.
+
+code 32bit?
+ stmfd sp !, { tos }
+ teq r0, r0
+ teq pc, pc
+ mvn eq tos, # 0
+ mov ne tos, # 0
+next c;
+
+: mode? 32bit? if ." 32 " else ." 26 " then ." bit mode " cr ;
+
+```
+
+The best practice is to do these test instructions and conditionally either do a mov or bic.
+This is described by RISC OS developers as part of being 32 bit clean.
+Meaning the same App works on either system.
+
+I imagine that this is a fairly rare scenario in most apps; but this test happens for every word that runs in Forth; The Forth APP encounters the test code all of the time.
+
+I tested this by amending every word using bic on link and the result was significantly slower than either the 26bit or 32bit code.
+
+So I have decided for the time being to split the kernel into 26bit and 32bit versions for the two modes.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
