@@ -100,8 +100,13 @@ Presently I have split the kernel for 26 bit and 32 bit. There is no significant
 
 I imagine there may be potential scenarios where chopping parts out of the address space could cause issues on a 4GB 32 bit system; but in practice forth code is not likely to use much more than a few megabytes of space starting at 32K.
 
+### Other approaches
 
+On x86_64 mixing code and data also has a major performance impact.
 
+Some versions of FORTH do split the dictionary into different code and data sections.
+
+This involves tracking multiple dictionary pointers so obviously is more complicated.
 
 
 
