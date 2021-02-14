@@ -1,6 +1,6 @@
 ## Updates for the StrongARM
 
-### Earlier ARM processors had either no cache or a small unified data and instruction cache.
+#### Earlier ARM processors had either no cache or a small unified data and instruction cache.
 
 The StrongARM which took ARM speeds in the Acorn RISC PC up to 200Mhz the later Iyonix and all subsequent processors have separate data and code caches.
 
