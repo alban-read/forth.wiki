@@ -15,7 +15,7 @@ Remember that the function is called for every new word created.
 
 Its not a problem interactively; but has a serious impact when recompiling the kernel.
 
-The OS call takes a region; it works when 
+The OS call takes a region of memory
 
 ```FORTH
 \ sync the last few pages
