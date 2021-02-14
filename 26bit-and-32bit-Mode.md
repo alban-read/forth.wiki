@@ -86,14 +86,19 @@ Meaning the same compiled App works on either system.
 
 I imagine that this is a fairly rare scenario in most apps while this test happens for every word that runs in Forth; The Forth APP encounters the test code all of the time.
 
-I tested the impact by amending every word using bic on link and the result was significantly slower than either the 26bit or 32bit code. 
+I tested the impact by amending every word using bic on link and the result was significantly slower than either the 26bit or 32bit code.
+ 
 So however smart an A72 branch predictor is; it is not smart enough for this.
 
-I have decided for the time being to split the kernel into 26bit and 32bit versions for the two modes.
+### Conclusion
+ 
+I tried making the kernel 32 bit clean; this involved adding test instructions to a number of words; I tested a 32 bit clean kernel - it was consistently measurably slower.
 
+Although I am interested in running RISCOS 5.28 and above on modern ARM processors; I do not want to prevent earlier systems from also working.
 
+Presently I have split the kernel for 26 bit and 32 bit. There is no significant performance difference between these two kernels. Both kernels work on the 32bit systems that I have tested. Only the 26bit kernel would work on a 26 bit operating system.
 
-
+I imagine there may be potential scenarios where chopping parts out of the address space could cause issues on a 4GB 32 bit system; but in practice forth code is not likely to use much more than a few megabytes of space starting at 32K.
 
 
 
