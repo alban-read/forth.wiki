@@ -48,6 +48,7 @@ RPCEmu is an emulator; and has no need to synch the cache at all.
 Neither do the classic Archimedes systems.
 
 
-
-
-
+### Performance
+The change to select the small recent region results in a speed increase for fload meta.
+On the PI400 rebuilding the kernel went from 00.06.090 to 00.00.07 (from six seconds to essentially instant.) 
+ 
