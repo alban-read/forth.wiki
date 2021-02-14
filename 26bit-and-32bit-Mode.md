@@ -1,8 +1,8 @@
 ### 26bit and 32bit ARM modes
 
-None of the Acorn ARM systems could take Gigabytes of memory.
+None of the Acorn computer systems could take Gigabytes of memory.
 
-The original systems shipped with 512K to 4MB back when 4MB was very expensive.
+The original systems shipped with 512K to 4MB - back when 4MB was very expensive.
 Applications written for RISC OS are seldom very large.
 
 Over time the support for physical memory grew.
