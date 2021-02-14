@@ -2,10 +2,10 @@
 
 #### Earlier ARM processors had either no cache or a small unified data and instruction cache.
 
-The StrongARM which took ARM speeds in the Acorn RISC PC up to 200Mhz the later Iyonix and all subsequent processors have separate data and code caches.
+The Acorn RISC PC had the option to use a StrongARM processor from DEC; these ran at over 200Mhz.
+The memory bus in a RISC PC ran at 16Mhz. So the reason the StrongARM was fast in a RISC PC was due to its fast cache.
 
-To run on these systems the FORTH compiler has to update the cache every time a word is added.
-There is a RISC OS swi to synchronize the cache.
+To run on these and more modern systems the FORTH compiler has to update the cache every time a word is added. There is a RISC OS swi to synchronize the cache.
 
 Originally I just used the option to synchronize the cache globally.
 
@@ -37,12 +37,15 @@ next c;
 
 This function gets called whenever new words are added.
 
-Remember that in FORTH a variable or constant is also code.
+Remember that in FORTH every word; including variables and constants also contains some executable code.
+So the FORTH dictionary classically contains both code and data; it is not segregated into sections as you would have with a C compiler.
 
 Since FORTH words are small the function only needs to synch the code from the dictionary pointer backwards for around 8k to work without problems.
 
-If you do need large data structures; it is recommended to keep them as data and malloc memory from the heap for them; rather than alloting them in the dictionary.
+If you do need to use large data structures; it is recommended to keep them as data and allocate memory from the heap for them; rather than allot-ing them space in the dictionary.
 
+RPCEmu is an emulator; and has no need to synch the cache at all.
+Neither do the classic Archimedes systems.
 
 
 
