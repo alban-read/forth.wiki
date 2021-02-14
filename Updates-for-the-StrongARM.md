@@ -37,8 +37,8 @@ next c;
 
 This function gets called whenever new words are added.
 
-Remember that in FORTH every word; including variables and constants also contains some executable code.
-So the FORTH dictionary classically contains both code and data; it is not segregated into sections as you would have with a C compiler.
+Remember that in FORTH every word; including variables and constants also contain executable code.
+So the FORTH dictionary classically contains both code and data; it is not segregated into sections as you would have with a C compiler. 
 
 Since FORTH words are small the function only needs to synch the code from the dictionary pointer backwards for around 8k to work without problems.
 
